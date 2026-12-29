@@ -74,6 +74,12 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
 
     // ---- Start a match ------------------------------------------------------------------------
 
+    /** The first match after the game is opened. It begins at once, without the popup. */
+    fun startFirstMatch(tier: Int) {
+        val match = Tiers.match(tier, newSeed())
+        startMatch(match, showStartPopup = false)
+    }
+
     /** Prepares a tier. The match begins when the player presses START CHASE in the popup. */
     fun startTier(tier: Int) {
         if (isTierUnlocked(tier)) {
@@ -221,7 +227,7 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
         )
     }
 
-    // ---- Pause and leave ----------------------------------------------------------------------
+    // ---- Pause and resume ---------------------------------------------------------------------
 
     fun pause() {
         _state.value = currentState.copy(isPaused = true, isWaitingForTap = false)
@@ -241,14 +247,6 @@ class GameViewModel(application: Application) : AndroidViewModel(application) {
             resumeDelay = 0.7f
         }
         _state.value = currentState.copy(isPaused = isFinished, isWaitingForTap = false)
-    }
-
-    /** Call this when the player goes back to the home screen. */
-    fun leaveMatch() {
-        _state.value = UiState(
-            isInMatch = false,
-            scoreboardVersion = currentState.scoreboardVersion + 1,
-        )
     }
 
     /** Call this when the app is not visible any more. */

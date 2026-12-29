@@ -9,7 +9,6 @@ import androidx.activity.OnBackPressedCallback
 import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
-import androidx.navigation.fragment.findNavController
 import com.loyltworks.cricketgame.R
 import com.loyltworks.cricketgame.databinding.CricketFragmentGameBinding
 import com.loyltworks.cricketgame.domain.model.ShotDirection
@@ -34,9 +33,6 @@ class GameFragment : Fragment(), GameView.Listener {
     /** The last scoreboard version that was drawn. */
     private var shownScoreboardVersion = -1
 
-    /** True when the user has already pressed Back. */
-    private var isExiting = false
-
     // ---- Lifecycle ----
 
     override fun onCreateView(
@@ -59,6 +55,7 @@ class GameFragment : Fragment(), GameView.Listener {
         setUpButtons()
         setUpBackButton()
 
+        startFirstMatch()
         viewModel.state.observe(viewLifecycleOwner) { state ->
             showState(state)
         }
@@ -85,11 +82,21 @@ class GameFragment : Fragment(), GameView.Listener {
         super.onDestroyView()
     }
 
+    /** Starts the highest unlocked tier, as soon as the saved progress is loaded. */
+    private fun startFirstMatch() {
+        viewModel.progress.observe(viewLifecycleOwner) { progress ->
+            val isFirstMatch = !viewModel.currentState.isInMatch
+            if (isFirstMatch) {
+                viewModel.startFirstMatch(progress.unlockedTier)
+            }
+        }
+    }
+
     // ---- Buttons ----
 
     private fun setUpButtons() {
         binding.buttonBack.setOnClickListener {
-            exitMatch()
+            leaveGame()
         }
         binding.buttonPause.setOnClickListener {
             openPauseDialog()
@@ -99,26 +106,19 @@ class GameFragment : Fragment(), GameView.Listener {
         }
     }
 
-    /** The Back button and the Back gesture of the phone also leave the match. */
+    /** The Back button and the Back gesture of the phone also leave the game. */
     private fun setUpBackButton() {
         val backCallback = object : OnBackPressedCallback(true) {
             override fun handleOnBackPressed() {
-                exitMatch()
+                leaveGame()
             }
         }
         requireActivity().onBackPressedDispatcher.addCallback(viewLifecycleOwner, backCallback)
     }
 
-    /** Stops everything and goes back to the home screen. */
-    private fun exitMatch() {
-        // The user may press Back two times very fast.
-        if (isExiting) {
-            return
-        }
-        isExiting = true
-        binding.gameView.setRunning(false)
-        findNavController().popBackStack(R.id.homeFragment, false)
-        viewModel.leaveMatch()
+    /** Closes the game. The app that opened it is shown again. */
+    private fun leaveGame() {
+        requireActivity().finish()
     }
 
     private fun openPauseDialog() {
@@ -129,14 +129,8 @@ class GameFragment : Fragment(), GameView.Listener {
     // ---- State ----
 
     private fun showState(state: UiState) {
-        if (isExiting) {
-            return
-        }
-
-        // Android can restart the app here without a match, for example after a long time in the
-        // background. Then we go back to the home screen.
+        // The saved progress is not loaded yet, so there is no match to show.
         if (!state.isInMatch) {
-            findNavController().popBackStack(R.id.homeFragment, false)
             return
         }
 
@@ -151,7 +145,7 @@ class GameFragment : Fragment(), GameView.Listener {
         binding.gameView.setRunning(state.isRunning)
         binding.gameView.keepScreenOn = state.isRunning
 
-        // A new tier begins with the Cricket Chase popup.
+        // Another tier begins with the Cricket Chase popup.
         if (state.isWaitingForStart) {
             navigateTo(R.id.action_game_to_start)
         }

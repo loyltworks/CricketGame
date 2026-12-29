@@ -76,7 +76,7 @@ publishing {
         register<MavenPublication>("release") {
             groupId = System.getenv("GROUP") ?: "com.loyltworks"
             artifactId = System.getenv("ARTIFACT") ?: "CricketGame"
-            version = System.getenv("VERSION") ?: "1.0.2"
+            version = System.getenv("VERSION") ?: "1.0.3"
 
             afterEvaluate {
                 from(components["release"])

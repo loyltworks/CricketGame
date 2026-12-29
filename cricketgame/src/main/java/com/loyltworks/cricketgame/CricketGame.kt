@@ -12,7 +12,10 @@ import android.content.Intent
  */
 object CricketGame {
 
-    /** Opens the game. When the player leaves the game, your screen is shown again. */
+    /**
+     * Opens the game page, and the match begins at once with the highest unlocked tier.
+     * When the player leaves the game, your screen is shown again.
+     */
     fun start(context: Context) {
         val intent = Intent(context, CricketGameActivity::class.java)
         context.startActivity(intent)

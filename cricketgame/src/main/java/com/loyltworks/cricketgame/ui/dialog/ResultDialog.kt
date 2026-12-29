@@ -35,10 +35,10 @@ class ResultDialog : BaseGameDialog() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         binding.buttonHome.setOnClickListener {
-            goHome()
+            leaveGame()
         }
         binding.buttonBack.setOnClickListener {
-            goHome()
+            leaveGame()
         }
 
         val match = viewModel.currentState.result
@@ -55,7 +55,7 @@ class ResultDialog : BaseGameDialog() {
     }
 
     override fun onBackPressed() {
-        goHome()
+        leaveGame()
     }
 
     private fun closeDialog() {

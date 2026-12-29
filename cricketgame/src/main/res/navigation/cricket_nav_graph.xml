@@ -9,20 +9,9 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/nav_graph"
-    app:startDestination="@id/homeFragment">
+    app:startDestination="@id/gameFragment">
 
-    <!-- Screens -->
-
-    <fragment
-        android:id="@+id/homeFragment"
-        android:name="com.loyltworks.cricketgame.ui.home.HomeFragment"
-        android:label="Home"
-        tools:layout="@layout/cricket_fragment_home">
-
-        <action
-            android:id="@+id/action_home_to_game"
-            app:destination="@id/gameFragment" />
-    </fragment>
+    <!-- The game page. It opens first. -->
 
     <fragment
         android:id="@+id/gameFragment"

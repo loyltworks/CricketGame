@@ -9,7 +9,7 @@ import com.loyltworks.cricketgame.domain.model.MatchResult
  * Which screen or dialog is open is not stored here. The Navigation component knows that.
  */
 data class UiState(
-    /** True from the start of a match until the player leaves it. */
+    /** False only until the saved progress is loaded and the first match begins. */
     val isInMatch: Boolean = false,
 
     /** True while a dialog is open or the game waits for "Tap to resume". */

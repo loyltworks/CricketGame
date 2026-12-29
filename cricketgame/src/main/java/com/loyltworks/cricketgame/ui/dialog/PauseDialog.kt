@@ -42,7 +42,7 @@ class PauseDialog : BaseGameDialog() {
             viewModel.restart()
         }
         binding.buttonExit.setOnClickListener {
-            goHome()
+            leaveGame()
         }
     }
 

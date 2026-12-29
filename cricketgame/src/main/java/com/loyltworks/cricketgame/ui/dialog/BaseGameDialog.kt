@@ -11,7 +11,7 @@ import androidx.navigation.fragment.findNavController
 import com.loyltworks.cricketgame.R
 import com.loyltworks.cricketgame.ui.GameViewModel
 
-/** Shared behaviour of all popups: size, background, the Back button and leaving the match. */
+/** Shared behaviour of all popups: size, background, the Back button and leaving the game. */
 abstract class BaseGameDialog : DialogFragment() {
     protected val viewModel: GameViewModel by activityViewModels()
 
@@ -98,9 +98,8 @@ abstract class BaseGameDialog : DialogFragment() {
         viewModel.resume()
     }
 
-    /** Leaves the match and goes to the home screen. */
-    protected fun goHome() {
-        findNavController().popBackStack(R.id.homeFragment, false)
-        viewModel.leaveMatch()
+    /** Closes the game. The app that opened it is shown again. */
+    protected fun leaveGame() {
+        requireActivity().finish()
     }
 }
