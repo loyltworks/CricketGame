@@ -1,4 +1,5 @@
 import org.jetbrains.kotlin.gradle.dsl.KotlinVersion
+import org.w3c.dom.Element
 
 plugins {
     id("com.android.library")
@@ -50,9 +51,12 @@ kotlin {
     }
 }
 
+// The Kotlin standard library that an app gets together with this library.
+val kotlinStdlibVersion = "2.0.21"
+
 // These versions are not the newest on purpose: newer ones do not work in older projects.
 dependencies {
-    api("org.jetbrains.kotlin:kotlin-stdlib:2.0.21")
+    api("org.jetbrains.kotlin:kotlin-stdlib:$kotlinStdlibVersion")
     implementation("androidx.core:core-ktx:1.13.1")
     implementation("androidx.appcompat:appcompat:1.7.0")
     implementation("com.google.android.material:material:1.12.0")
@@ -72,11 +76,30 @@ publishing {
         register<MavenPublication>("release") {
             groupId = System.getenv("GROUP") ?: "com.loyltworks"
             artifactId = System.getenv("ARTIFACT") ?: "CricketGame"
-            version = System.getenv("VERSION") ?: "1.0.1"
+            version = System.getenv("VERSION") ?: "1.0.2"
 
             afterEvaluate {
                 from(components["release"])
             }
+
+            // The Android plugin can add its own, newer Kotlin version to the published file.
+            // Apps with an older Kotlin cannot read it, so the version is changed back here.
+            pom.withXml {
+                val dependencies = asElement().getElementsByTagName("dependency")
+                for (index in 0 until dependencies.length) {
+                    val dependency = dependencies.item(index) as Element
+                    val name = dependency.getElementsByTagName("artifactId").item(0).textContent
+                    if (name == "kotlin-stdlib") {
+                        val version = dependency.getElementsByTagName("version").item(0)
+                        version.textContent = kotlinStdlibVersion
+                    }
+                }
+            }
         }
     }
+}
+
+// Without this extra file, every app uses the versions of the file above (the POM).
+tasks.withType<GenerateModuleMetadata>().configureEach {
+    enabled = false
 }

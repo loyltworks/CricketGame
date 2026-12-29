@@ -22,7 +22,7 @@ dependencyResolutionManagement {
 
 ```kotlin
 dependencies {
-    implementation("com.github.loyltworks:CricketGame:v1.0.1")
+    implementation("com.github.loyltworks:CricketGame:v1.0.2")
 }
 ```
 
@@ -54,5 +54,5 @@ You do not need to change your manifest or theme.
 ## Release a new version
 
 1. Push your changes to GitHub.
-2. On GitHub, create a new release with a new tag, for example `v1.0.2`.
+2. On GitHub, create a new release with a new tag, for example `v1.0.3`.
 3. Use the new number in your app.
