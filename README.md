@@ -2,7 +2,7 @@
 
 An offline cricket game as an Android library. Your app opens it with one line.
 
-[![](https://jitpack.io/v/YOUR_GITHUB_NAME/CricketGame.svg)](https://jitpack.io/#YOUR_GITHUB_NAME/CricketGame)
+[![](https://jitpack.io/v/loyltworks/CricketGame.svg)](https://jitpack.io/#loyltworks/CricketGame)
 
 ## Add it to your app
 
@@ -22,7 +22,7 @@ dependencyResolutionManagement {
 
 ```kotlin
 dependencies {
-    implementation("com.github.YOUR_GITHUB_NAME:CricketGame:1.0.0")
+    implementation("com.github.loyltworks:CricketGame:v1.0.1")
 }
 ```
 
@@ -42,8 +42,9 @@ You do not need to change your manifest or theme.
 ## Your app needs
 
 - minSdk 24 or higher
-- compileSdk 36 or higher
-- Kotlin 2.1 or higher
+- compileSdk 34 or higher
+- Android Gradle Plugin 8.1 or higher
+- Kotlin 1.9 or higher
 
 ## Folders
 
@@ -53,5 +54,5 @@ You do not need to change your manifest or theme.
 ## Release a new version
 
 1. Push your changes to GitHub.
-2. On GitHub, create a new release with a new tag, for example `1.0.1`.
+2. On GitHub, create a new release with a new tag, for example `v1.0.2`.
 3. Use the new number in your app.

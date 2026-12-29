@@ -53,7 +53,7 @@ You do not need to add anything to your manifest or theme.
 | | |
 | --- | --- |
 | minSdk | 24 or higher |
-| compileSdk | 36 or higher |
+| compileSdk | 34 or higher |
 | AndroidX | yes |
 
 ### Projects with Android Gradle Plugin 8

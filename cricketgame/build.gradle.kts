@@ -1,3 +1,5 @@
+import org.jetbrains.kotlin.gradle.dsl.KotlinVersion
+
 plugins {
     id("com.android.library")
     id("maven-publish")
@@ -20,7 +22,7 @@ android {
 
         // An app that uses this library needs at least this compileSdk.
         aarMetadata {
-            minCompileSdk = 36
+            minCompileSdk = 34
         }
     }
 
@@ -40,17 +42,27 @@ android {
     }
 }
 
+// Kotlin 2.0 level, so apps with an older Kotlin version can use the library too.
+kotlin {
+    compilerOptions {
+        languageVersion.set(KotlinVersion.KOTLIN_2_0)
+        apiVersion.set(KotlinVersion.KOTLIN_2_0)
+    }
+}
+
+// These versions are not the newest on purpose: newer ones do not work in older projects.
 dependencies {
-    implementation("androidx.core:core-ktx:1.17.0")
-    implementation("androidx.appcompat:appcompat:1.7.1")
-    implementation("com.google.android.material:material:1.13.0")
-    implementation("androidx.activity:activity:1.11.0")
-    implementation("androidx.fragment:fragment-ktx:1.8.9")
-    implementation("androidx.lifecycle:lifecycle-runtime-ktx:2.10.0")
-    implementation("androidx.lifecycle:lifecycle-livedata-ktx:2.10.0")
-    implementation("androidx.lifecycle:lifecycle-viewmodel-ktx:2.10.0")
-    implementation("androidx.navigation:navigation-fragment-ktx:2.9.5")
-    implementation("androidx.datastore:datastore-preferences:1.1.7")
+    api("org.jetbrains.kotlin:kotlin-stdlib:2.0.21")
+    implementation("androidx.core:core-ktx:1.13.1")
+    implementation("androidx.appcompat:appcompat:1.7.0")
+    implementation("com.google.android.material:material:1.12.0")
+    implementation("androidx.activity:activity:1.9.3")
+    implementation("androidx.fragment:fragment-ktx:1.8.5")
+    implementation("androidx.lifecycle:lifecycle-runtime-ktx:2.8.7")
+    implementation("androidx.lifecycle:lifecycle-livedata-ktx:2.8.7")
+    implementation("androidx.lifecycle:lifecycle-viewmodel-ktx:2.8.7")
+    implementation("androidx.navigation:navigation-fragment-ktx:2.8.5")
+    implementation("androidx.datastore:datastore-preferences:1.1.1")
     testImplementation("junit:junit:4.13.2")
 }
 
@@ -60,7 +72,7 @@ publishing {
         register<MavenPublication>("release") {
             groupId = System.getenv("GROUP") ?: "com.loyltworks"
             artifactId = System.getenv("ARTIFACT") ?: "CricketGame"
-            version = System.getenv("VERSION") ?: "1.0.0"
+            version = System.getenv("VERSION") ?: "1.0.1"
 
             afterEvaluate {
                 from(components["release"])
