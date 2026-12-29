@@ -1,0 +1,262 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The match screen: scoreboard, field and the LEG / OFF buttons. Used by GameFragment.kt. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <!-- Scoreboard -->
+    <LinearLayout
+        android:id="@+id/header"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/cricket_bg_navy"
+        android:orientation="vertical"
+        android:paddingStart="@dimen/cricket_game_side_padding"
+        android:paddingTop="8dp"
+        android:paddingEnd="@dimen/cricket_game_side_padding"
+        android:paddingBottom="10dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <ImageView
+                android:id="@+id/buttonBack"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:layout_marginEnd="8dp"
+                android:background="@drawable/cricket_button_back"
+                android:contentDescription="@string/cricket_back"
+                android:scaleType="center"
+                android:src="@drawable/cricket_ic_back" />
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/textEyebrow"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="sans-serif-black"
+                    android:letterSpacing="0.104"
+                    android:maxLines="1"
+                    android:textColor="@color/cricket_accent_cyan"
+                    android:textSize="12sp" />
+
+                <androidx.appcompat.widget.AppCompatTextView
+                    android:id="@+id/textNeed"
+                    android:layout_width="match_parent"
+                    android:layout_height="34dp"
+                    android:accessibilityLiveRegion="polite"
+                    android:fontFamily="sans-serif-black"
+                    android:fontFeatureSettings="tnum"
+                    android:gravity="center_vertical"
+                    android:includeFontPadding="false"
+                    android:maxLines="1"
+                    android:textColor="@color/cricket_text_primary"
+                    app:autoSizeMaxTextSize="26sp"
+                    app:autoSizeMinTextSize="16sp"
+                    app:autoSizeTextType="uniform" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/buttonPause"
+                android:layout_width="82dp"
+                android:layout_height="40dp"
+                android:layout_marginStart="8dp"
+                android:background="@drawable/cricket_button_pause"
+                android:clickable="true"
+                android:contentDescription="@string/cricket_pause"
+                android:focusable="true"
+                android:gravity="center"
+                android:orientation="horizontal">
+
+                <ImageView
+                    android:layout_width="18dp"
+                    android:layout_height="18dp"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/cricket_ic_pause" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="5dp"
+                    android:fontFamily="sans-serif-medium"
+                    android:importantForAccessibility="no"
+                    android:text="@string/cricket_pause"
+                    android:textColor="@color/cricket_text_primary"
+                    android:textSize="14sp" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/textScore"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="sans-serif-black"
+                android:textColor="@color/cricket_text_primary"
+                android:textSize="15sp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:importantForAccessibility="no"
+                android:paddingStart="6dp"
+                android:paddingEnd="6dp"
+                android:text="•"
+                android:textColor="@color/cricket_text_muted"
+                android:textSize="15sp" />
+
+            <ImageView
+                android:layout_width="16dp"
+                android:layout_height="16dp"
+                android:layout_marginEnd="6dp"
+                android:importantForAccessibility="no"
+                android:src="@drawable/cricket_ic_stumps" />
+
+            <TextView
+                android:id="@+id/textWickets"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:textColor="@color/cricket_text_muted"
+                android:textSize="13sp" />
+
+            <LinearLayout
+                android:id="@+id/ballStrip"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/ball1"
+                    style="@style/CricketBallBadge" />
+
+                <TextView
+                    android:id="@+id/ball2"
+                    style="@style/CricketBallBadge" />
+
+                <TextView
+                    android:id="@+id/ball3"
+                    style="@style/CricketBallBadge" />
+
+                <TextView
+                    android:id="@+id/ball4"
+                    style="@style/CricketBallBadge" />
+
+                <TextView
+                    android:id="@+id/ball5"
+                    style="@style/CricketBallBadge" />
+
+                <TextView
+                    android:id="@+id/ball6"
+                    style="@style/CricketBallBadge" />
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- Field -->
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <com.loyltworks.cricketgame.ui.game.GameView
+            android:id="@+id/gameView"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:importantForAccessibility="no" />
+
+        <!-- The texts and the LEG and OFF buttons are on top of the field. -->
+        <LinearLayout
+            android:id="@+id/buttonArea"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="bottom"
+            android:gravity="center_horizontal"
+            android:orientation="vertical"
+            android:paddingStart="@dimen/cricket_game_side_padding"
+            android:paddingEnd="@dimen/cricket_game_side_padding"
+            android:paddingBottom="12dp">
+
+            <TextView
+                android:id="@+id/textDelivery"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:accessibilityLiveRegion="polite"
+                android:background="@drawable/cricket_pill_delivery"
+                android:fontFamily="sans-serif-medium"
+                android:paddingStart="14dp"
+                android:paddingTop="5dp"
+                android:paddingEnd="14dp"
+                android:paddingBottom="5dp"
+                android:textColor="@color/cricket_text_primary"
+                android:textSize="13sp" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:baselineAligned="false"
+                android:orientation="horizontal">
+
+                <androidx.appcompat.widget.AppCompatButton
+                    android:id="@+id/buttonLeg"
+                    style="@style/CricketDirectionButton"
+                    android:layout_marginEnd="7dp"
+                    android:contentDescription="@string/cricket_leg_description"
+                    android:text="@string/cricket_leg" />
+
+                <androidx.appcompat.widget.AppCompatButton
+                    android:id="@+id/buttonOff"
+                    style="@style/CricketDirectionButton"
+                    android:layout_marginStart="7dp"
+                    android:contentDescription="@string/cricket_off_description"
+                    android:text="@string/cricket_off" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/resumeOverlay"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@color/cricket_scrim"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="sans-serif-black"
+                android:text="@string/cricket_paused"
+                android:textColor="@color/cricket_text_primary"
+                android:textSize="30sp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/cricket_tap_to_resume"
+                android:textColor="@color/cricket_accent_cyan"
+                android:textSize="17sp" />
+        </LinearLayout>
+    </FrameLayout>
+</LinearLayout>

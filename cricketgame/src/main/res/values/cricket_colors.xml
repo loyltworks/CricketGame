@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="cricket_bg_navy">#FF07162B</color>
+    <color name="cricket_bg_sky_mid">#FF0F2744</color>
+    <color name="cricket_accent_cyan">#FF2DD4BF</color>
+    <color name="cricket_accent_cyan_bright">#FF22D3EE</color>
+    <color name="cricket_accent_gold">#FFFBBF24</color>
+    <color name="cricket_accent_mint">#FF34D399</color>
+    <color name="cricket_accent_mint_light">#FF6EE7B7</color>
+    <color name="cricket_accent_coral">#FFF65C65</color>
+    <color name="cricket_surface_slate">#FF1E324D</color>
+    <color name="cricket_badge_runs">#FF2B3E55</color>
+    <color name="cricket_text_primary">#FFFFFFFF</color>
+    <color name="cricket_text_muted">#FFB6C4D6</color>
+    <color name="cricket_scrim">#CC040C18</color>
+
+    <!-- Popups -->
+    <color name="cricket_popup_blue_top">#FF08226B</color>
+    <color name="cricket_popup_blue_bottom">#FF0A3DA8</color>
+    <color name="cricket_popup_dark">#FF081650</color>
+    <color name="cricket_popup_slate">#FF27346B</color>
+    <color name="cricket_popup_border">#FF6B7FC0</color>
+    <color name="cricket_loss_pink">#FFFF7E9D</color>
+    <color name="cricket_close_red">#FFE11D2E</color>
+    <color name="cricket_accent_yellow">#FFFFE14D</color>
+    <color name="cricket_accent_orange">#FFF9731B</color>
+</resources>

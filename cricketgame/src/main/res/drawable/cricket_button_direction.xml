@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The LEG and OFF buttons. -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_pressed="true">
+        <shape android:shape="rectangle">
+            <solid android:color="#FF155E8A" />
+            <corners android:radius="32dp" />
+            <stroke
+                android:width="2dp"
+                android:color="@color/cricket_accent_cyan_bright" />
+        </shape>
+    </item>
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="#F20B2747" />
+            <corners android:radius="32dp" />
+            <stroke
+                android:width="2dp"
+                android:color="#FF1C86B8" />
+        </shape>
+    </item>
+</selector>

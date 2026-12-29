@@ -1,0 +1,7 @@
+# JitPack reads this file when it builds the library.
+jdk:
+  - openjdk21
+before_install:
+  - chmod +x ./gradlew
+install:
+  - ./gradlew :cricketgame:publishToMavenLocal

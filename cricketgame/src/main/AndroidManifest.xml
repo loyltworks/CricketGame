@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- This is added to the manifest of your app automatically. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <application>
+        <activity
+            android:name=".CricketGameActivity"
+            android:exported="false"
+            android:label="@string/cricket_start_title"
+            android:screenOrientation="portrait"
+            android:theme="@style/Theme.CricketGame"
+            tools:ignore="DiscouragedApi,LockedOrientationActivity" />
+    </application>
+
+</manifest>

@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Statistics, tiers and achievements. Used by StatisticsDialog.kt. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/cricket_popup_card"
+    android:orientation="vertical"
+    android:paddingStart="@dimen/cricket_popup_padding"
+    android:paddingTop="@dimen/cricket_popup_padding_top"
+    android:paddingEnd="@dimen/cricket_popup_padding"
+    android:paddingBottom="@dimen/cricket_popup_padding">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <ImageView
+            android:id="@+id/buttonBack"
+            style="@style/CricketPopupRoundButton"
+            android:background="@drawable/cricket_button_popup_back"
+            android:contentDescription="@string/cricket_back"
+            android:src="@drawable/cricket_ic_back" />
+
+        <TextView
+            style="@style/CricketPopupTitle"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:text="@string/cricket_statistics_title" />
+
+        <ImageView
+            android:id="@+id/buttonClose"
+            style="@style/CricketPopupRoundButton"
+            android:background="@drawable/cricket_button_popup_close"
+            android:contentDescription="@string/cricket_close"
+            android:src="@drawable/cricket_ic_close" />
+    </LinearLayout>
+
+    <!-- Only this part scrolls. -->
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:scrollbars="none">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/cricket_popup_box"
+                android:orientation="vertical"
+                android:paddingStart="12dp"
+                android:paddingTop="6dp"
+                android:paddingEnd="12dp"
+                android:paddingBottom="6dp">
+
+                <LinearLayout style="@style/CricketStatRow">
+
+                    <TextView
+                        style="@style/CricketStatName"
+                        android:text="@string/cricket_career_fours_sixes" />
+
+                    <TextView
+                        android:id="@+id/textCareerRuns"
+                        style="@style/CricketStatNumber" />
+                </LinearLayout>
+
+                <LinearLayout style="@style/CricketStatRow">
+
+                    <TextView
+                        style="@style/CricketStatName"
+                        android:text="@string/cricket_career_caught" />
+
+                    <TextView
+                        android:id="@+id/textCareerCaught"
+                        style="@style/CricketStatNumber" />
+                </LinearLayout>
+
+                <LinearLayout style="@style/CricketStatRow">
+
+                    <TextView
+                        style="@style/CricketStatName"
+                        android:text="@string/cricket_career_bowled" />
+
+                    <TextView
+                        android:id="@+id/textCareerBowled"
+                        style="@style/CricketStatNumber" />
+                </LinearLayout>
+
+                <LinearLayout style="@style/CricketStatRow">
+
+                    <TextView
+                        style="@style/CricketStatName"
+                        android:text="@string/cricket_career_streak" />
+
+                    <TextView
+                        android:id="@+id/textCareerStreak"
+                        style="@style/CricketStatNumber" />
+                </LinearLayout>
+
+                <LinearLayout style="@style/CricketStatRow">
+
+                    <TextView
+                        style="@style/CricketStatName"
+                        android:text="@string/cricket_highest_tier" />
+
+                    <TextView
+                        android:id="@+id/textHighestTier"
+                        style="@style/CricketStatNumber" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <TextView
+                style="@style/CricketPopupSection"
+                android:text="@string/cricket_select_tier" />
+
+            <!-- Tiers 1 to 5 and 6 to 10. StatisticsDialog.kt adds the buttons. -->
+            <LinearLayout
+                android:id="@+id/tierRowTop"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal" />
+
+            <LinearLayout
+                android:id="@+id/tierRowBottom"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal" />
+
+            <TextView
+                android:id="@+id/textAchievementCount"
+                style="@style/CricketPopupSection"
+                android:textColor="@color/cricket_accent_gold"
+                android:textSize="11sp" />
+
+            <LinearLayout
+                android:id="@+id/achievementList"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical" />
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+</LinearLayout>

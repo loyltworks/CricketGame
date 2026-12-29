@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    All screens and dialogs of the app, and the ways to move between them.
+
+    app:popUpTo="@id/gameFragment" closes the open dialog first,
+    so two dialogs are never open at the same time.
+-->
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/homeFragment">
+
+    <!-- Screens -->
+
+    <fragment
+        android:id="@+id/homeFragment"
+        android:name="com.loyltworks.cricketgame.ui.home.HomeFragment"
+        android:label="Home"
+        tools:layout="@layout/cricket_fragment_home">
+
+        <action
+            android:id="@+id/action_home_to_game"
+            app:destination="@id/gameFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/gameFragment"
+        android:name="com.loyltworks.cricketgame.ui.game.GameFragment"
+        android:label="Game"
+        tools:layout="@layout/cricket_fragment_game">
+
+        <action
+            android:id="@+id/action_game_to_start"
+            app:destination="@id/startDialog" />
+
+        <action
+            android:id="@+id/action_game_to_pause"
+            app:destination="@id/pauseDialog" />
+
+        <action
+            android:id="@+id/action_game_to_result"
+            app:destination="@id/resultDialog" />
+    </fragment>
+
+    <!-- Dialogs -->
+
+    <dialog
+        android:id="@+id/startDialog"
+        android:name="com.loyltworks.cricketgame.ui.dialog.StartDialog"
+        android:label="Start"
+        tools:layout="@layout/cricket_dialog_start" />
+
+    <dialog
+        android:id="@+id/pauseDialog"
+        android:name="com.loyltworks.cricketgame.ui.dialog.PauseDialog"
+        android:label="Pause"
+        tools:layout="@layout/cricket_dialog_pause">
+
+        <action
+            android:id="@+id/action_pause_to_statistics"
+            app:destination="@id/statisticsDialog"
+            app:popUpTo="@id/gameFragment" />
+
+        <action
+            android:id="@+id/action_pause_to_settings"
+            app:destination="@id/settingsDialog"
+            app:popUpTo="@id/gameFragment" />
+    </dialog>
+
+    <dialog
+        android:id="@+id/statisticsDialog"
+        android:name="com.loyltworks.cricketgame.ui.dialog.StatisticsDialog"
+        android:label="Statistics"
+        tools:layout="@layout/cricket_dialog_statistics">
+
+        <action
+            android:id="@+id/action_statistics_to_pause"
+            app:destination="@id/pauseDialog"
+            app:popUpTo="@id/gameFragment" />
+    </dialog>
+
+    <dialog
+        android:id="@+id/settingsDialog"
+        android:name="com.loyltworks.cricketgame.ui.dialog.SettingsDialog"
+        android:label="Settings"
+        tools:layout="@layout/cricket_dialog_settings">
+
+        <action
+            android:id="@+id/action_settings_to_pause"
+            app:destination="@id/pauseDialog"
+            app:popUpTo="@id/gameFragment" />
+    </dialog>
+
+    <dialog
+        android:id="@+id/resultDialog"
+        android:name="com.loyltworks.cricketgame.ui.dialog.ResultDialog"
+        android:label="Result"
+        tools:layout="@layout/cricket_dialog_result" />
+</navigation>

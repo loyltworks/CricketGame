@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The red X button of a popup. -->
+<inset xmlns:android="http://schemas.android.com/apk/res/android"
+    android:inset="2dp">
+    <ripple android:color="#40FFFFFF">
+        <item>
+            <shape android:shape="oval">
+                <solid android:color="@color/cricket_close_red" />
+                <stroke
+                    android:width="2dp"
+                    android:color="#FFFFC2C7" />
+            </shape>
+        </item>
+    </ripple>
+</inset>

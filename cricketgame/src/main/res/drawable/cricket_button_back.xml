@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A 44dp circle inside a 48dp touch area. -->
+<inset xmlns:android="http://schemas.android.com/apk/res/android"
+    android:inset="2dp">
+    <ripple android:color="#40FFFFFF">
+        <item>
+            <shape android:shape="oval">
+                <solid android:color="#17FFFFFF" />
+            </shape>
+        </item>
+    </ripple>
+</inset>

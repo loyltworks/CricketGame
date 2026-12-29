@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The circle behind the warning icon after a loss. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="oval">
+    <solid android:color="#66F65C65" />
+    <stroke
+        android:width="2dp"
+        android:color="@color/cricket_loss_pink" />
+</shape>

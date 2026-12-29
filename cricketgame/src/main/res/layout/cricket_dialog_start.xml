@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The popup before a match. It fills the whole screen. Used by StartDialog.kt. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/buttonBack"
+        style="@style/CricketPopupButton.Back"
+        android:layout_gravity="top|start"
+        android:layout_marginStart="@dimen/cricket_game_side_padding"
+        android:layout_marginTop="8dp"
+        android:text="@string/cricket_back"
+        app:icon="@drawable/cricket_ic_back" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:layout_marginStart="@dimen/cricket_dialog_side_margin_narrow"
+        android:layout_marginTop="44dp"
+        android:layout_marginEnd="@dimen/cricket_dialog_side_margin_narrow"
+        android:background="@drawable/cricket_popup_card"
+        android:orientation="vertical"
+        android:padding="@dimen/cricket_popup_padding">
+
+        <androidx.core.widget.NestedScrollView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:scrollbars="none">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <ImageView
+                    android:layout_width="50dp"
+                    android:layout_height="50dp"
+                    android:layout_gravity="center_horizontal"
+                    android:background="@drawable/cricket_popup_circle"
+                    android:importantForAccessibility="no"
+                    android:padding="12dp"
+                    android:src="@drawable/cricket_ic_cricket" />
+
+                <TextView
+                    style="@style/CricketPopupTitle"
+                    android:layout_marginTop="10dp"
+                    android:text="@string/cricket_start_title"
+                    android:textSize="22sp" />
+
+                <!-- For example "TIER 8 · HARD · FLOODLIT NIGHT" -->
+                <TextView
+                    android:id="@+id/textStartTier"
+                    style="@style/CricketPopupText"
+                    android:layout_marginTop="6dp"
+                    android:fontFamily="sans-serif-black"
+                    android:textColor="@color/cricket_accent_yellow"
+                    android:textSize="11sp" />
+
+                <TextView
+                    android:id="@+id/textStartDescription"
+                    style="@style/CricketPopupText"
+                    android:layout_marginTop="8dp" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:importantForAccessibility="noHideDescendants"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        style="@style/CricketRunChip"
+                        android:background="@drawable/cricket_chip_one"
+                        android:text="@string/cricket_one"
+                        android:textColor="@color/cricket_text_primary" />
+
+                    <TextView
+                        style="@style/CricketRunChip"
+                        android:background="@drawable/cricket_chip_two"
+                        android:text="@string/cricket_two"
+                        android:textColor="@color/cricket_accent_cyan_bright" />
+
+                    <TextView
+                        style="@style/CricketRunChip"
+                        android:background="@drawable/cricket_chip_three"
+                        android:text="@string/cricket_three"
+                        android:textColor="@color/cricket_accent_gold" />
+
+                    <TextView
+                        style="@style/CricketRunChip"
+                        android:background="@drawable/cricket_chip_boundary"
+                        android:text="@string/cricket_four_or_six"
+                        android:textColor="@color/cricket_accent_mint_light" />
+                </LinearLayout>
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/buttonStart"
+                    style="@style/CricketPopupButton"
+                    android:minHeight="48dp"
+                    android:text="@string/cricket_start_chase"
+                    app:cornerRadius="24dp" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/buttonPlayZone"
+                    style="@style/CricketPopupButton.Slate"
+                    android:text="@string/cricket_back_to_play_zone"
+                    app:cornerRadius="24dp" />
+            </LinearLayout>
+        </androidx.core.widget.NestedScrollView>
+    </LinearLayout>
+</FrameLayout>

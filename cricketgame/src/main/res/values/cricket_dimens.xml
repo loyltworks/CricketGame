@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="cricket_home_side_padding">48dp</dimen>
+    <dimen name="cricket_game_side_padding">16dp</dimen>
+
+    <!-- Space at the left and right of a popup. Its soft light needs 10dp more. -->
+    <dimen name="cricket_dialog_side_margin">20dp</dimen>
+    <dimen name="cricket_dialog_side_margin_narrow">32dp</dimen>
+
+    <!-- Space inside a popup. The first 10dp are the soft light around the card. -->
+    <dimen name="cricket_popup_padding_top">18dp</dimen>
+    <dimen name="cricket_popup_padding">25dp</dimen>
+</resources>

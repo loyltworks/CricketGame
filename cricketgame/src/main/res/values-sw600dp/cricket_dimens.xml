@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Tablets -->
+<resources>
+    <dimen name="cricket_home_side_padding">160dp</dimen>
+    <dimen name="cricket_game_side_padding">32dp</dimen>
+    <dimen name="cricket_dialog_side_margin">128dp</dimen>
+    <dimen name="cricket_dialog_side_margin_narrow">148dp</dimen>
+</resources>
